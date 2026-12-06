@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>ETAfix – Rabot Kid</title>
 <meta name="description" content="Rabots, bouvets, cutters et outils de traçage fabriqués en France depuis 1962 par l'entreprise familiale Chouzy – ETAfix.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,8 +41,10 @@ nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-w
 nav a:hover{background:rgba(255,255,255,.14)}nav a.cur{box-shadow:inset 0 -3px 0 var(--red);border-radius:0}
 .nav-cta{background:#fff!important;color:var(--deep)!important;margin-left:6px}
 .cartlink b{background:var(--red);border-radius:10px;padding:0 7px;margin-left:6px;font-size:13px}
+.demo{background:#ffd23f;color:#1b1b1b;text-align:center;font-size:15px;line-height:1.4;padding:8px max(5vw,16px)}
 @media(max-width:700px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none;padding:8px 10px}}
 </style>
+<div class="demo" role="note"><b>Maquette non officielle</b> de refonte du site rabotkid.com, réalisée par Philippe Diollot. Aucune commande ni aucun message ne peut être envoyé depuis cette page.</div>
 <header><div class="hd">
   <a class="logo" href="#accueil" aria-label="ETAfix, accueil"><span class="mono"><svg viewBox="150 0 390 310" width="40" height="32" aria-hidden="true"><g fill="#1f66c1"><path d="M330 10H376L206 255H160Z"/><path d="M340 10H386L486 214H442Z"/><path d="M252 158H412L420 176H240Z"/></g><g fill="#d71e28"><path d="M396 40H444L276 306H228Z"/><path d="M396 40H530L518 64H381Z"/><path d="M333 140H462L450 164H318Z"/></g></svg></span>ETAfix</a>
   <nav id="nav" aria-label="Menu principal">
@@ -182,7 +185,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
       <h2 style="margin-top:36px">Comment ça marche</h2>
       <ol class="steps">
         <li><h3>Composez votre commande</h3>Ajoutez les outils et les lames depuis les fiches produits, puis copiez le récapitulatif ci-dessus.</li>
-        <li><h3>Envoyez-la par e-mail</h3>Écrivez à <a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a> (rabotkid@gmail.com) avec votre nom, votre adresse de livraison et votre téléphone. La commande reste indicative tant que le règlement n'est pas reçu.</li>
+        <li><h3>Envoyez-la par e-mail</h3>Écrivez à rabotkid@gmail.com avec votre nom, votre adresse de livraison et votre téléphone. La commande reste indicative tant que le règlement n'est pas reçu.</li>
         <li><h3>Réglez par virement</h3>Les règlements se font uniquement par virement bancaire. Indiquez en référence le numéro de commande affiché dans votre récapitulatif (par exemple ETA-261206-K7QM).</li>
         <li><h3>Nous expédions</h3>Dès réception du virement sur notre compte, votre colis part.</li>
       </ol>
@@ -226,14 +229,13 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
       </select></label>
       <label class="full">Message<textarea id="cf-msg" name="message" required placeholder="Pour une question sur des lames, précisez le modèle de votre rabot (Kid 4, Kid 20, Kid 24…)."></textarea></label>
       <p class="err full" id="cf-err" role="alert"></p>
-      <div class="acts full"><button class="btn" type="submit">Envoyer le message</button><span class="mut" style="font-size:14px">Votre messagerie s'ouvre avec le message prêt à partir.</span></div>
+      <div class="acts full"><button class="btn" type="submit">Envoyer le message</button><span class="mut" style="font-size:14px">Maquette : l'envoi est désactivé.</span></div>
       <div class="sent full" id="cf-ok" hidden>
-        <p style="margin:0 0 8px"><b>Votre message est prêt.</b> Si votre messagerie ne s'est pas ouverte, copiez-le et envoyez-le à rabotkid@gmail.com.</p>
-        <button class="btn ghost" type="button" id="cf-copy">Copier le message</button>
+        <p style="margin:0"><b>Maquette :</b> votre message n'a pas été envoyé.</p>
       </div>
     </form>
     <aside>
-      <div class="box"><h3>Par e-mail</h3><p style="margin:0"><a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a></p></div>
+      <div class="box"><h3>Par e-mail</h3><p style="margin:0">rabotkid@gmail.com</p></div>
       <div class="box"><h3>Siège social</h3><p style="margin:0">SAS ETAfix<br>5 rue Jean Jaurès<br>94460 Valenton</p></div>
       <div class="box"><h3>Informations légales</h3><p style="font-size:15px;margin:0">R.C.S. Créteil 817 520 109<br>TVA intracommunautaire FR 20 817 520 109</p></div>
     </aside>
@@ -245,7 +247,7 @@ table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;p
 <style>footer{background:var(--deep);color:#dfe5f7;font-size:15px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}footer a{color:#fff}</style>
 <footer class="band"><div class="wrap">
   <div><b style="font-family:Archivo;font-size:18px;color:#fff;font-style:italic">ETAfix</b><br>Rabot Kid, Precicoop, outils de traçage et établi : fabriqués en France.</div>
-  <div>SAS ETAfix, 5 rue Jean Jaurès, 94460 Valenton<br><a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a></div>
+  <div>SAS ETAfix, 5 rue Jean Jaurès, 94460 Valenton<br>rabotkid@gmail.com</div>
 </div></footer>
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="Mode d'emploi"><button class="btn" id="lbx">Fermer</button><div class="sc" id="lbi"></div></div>
@@ -348,15 +350,11 @@ const fiche=p=>{const buy=p.off?`<div class="note"><b>Actuellement indisponible.
  ${p.docs.length?`<h2 style="font-size:22px;margin-top:28px">Modes d'emploi</h2><div class="docs">${p.docs.map(d=>`<button class="doc" data-doc="${esc(d[1])}"><span class="dimg">${pic(d[1],'')}</span><span>${esc(d[0])}</span></button>`).join('')}</div>`:''}</div></div>`};
 
 /* contact */
-let cfTxt='';
 $('#cform').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
  const nom=v('cf-nom'),mail=v('cf-mail'),msg=v('cf-msg');let err='';
  if(!nom)err='Indiquez votre nom.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))err='Indiquez une adresse e-mail valide.';else if(msg.length<5)err='Écrivez votre message.';
  $('#cf-err').textContent=err;if(err)return;
- const sujet=v('cf-sujet');cfTxt=`${msg}\n\n—\n${nom}\n${mail}${v('cf-tel')?'\n'+v('cf-tel'):''}`;
- $('#cf-ok').hidden=false;
- location.href='mailto:rabotkid@gmail.com?subject='+encodeURIComponent('[Site] '+sujet)+'&body='+encodeURIComponent(cfTxt)});
-$('#cf-copy').addEventListener('click',e=>{navigator.clipboard.writeText(cfTxt).then(()=>e.target.textContent='Message copié ✓',()=>e.target.textContent='Copie impossible')});
+ $('#cf-ok').hidden=false});
 
 /* routage */
 const G={'gamme-rabot-kid':'Rabot Kid','gamme-precicoop':'Precicoop','gamme-tracage':'Traçage','gamme-etabli':'Établi'};

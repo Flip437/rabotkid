@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ETAfix – Rabot Kid</title>
+<meta name="description" content="Rabots, bouvets, cutters et outils de traçage fabriqués en France depuis 1962 par l'entreprise familiale Chouzy – ETAfix.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Russo+One&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: atelier familial, concret, fier du fabriqué en France, sans esbroufe
+   IDEA: le catalogue d'outillage / l'étiquette de coffret Rabot Kid
+   PICTURE: un rabot Kid dessiné en grand, avec son copeau qui s'enroule
+   COLOUR+TYPE: bleu outil dominant, bois clair en soutien, rouge tricolore en accent ; Archivo + Source Sans 3
+   LAYOUT: en-tête fixe, vues par ancre (#accueil, fiches, histoire, commander, contact), grilles qui passent en colonne sous 600px */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10141f);--ink:light-dark(#141821,#eef0f5);--mut:light-dark(#5a6070,#a3a9b8);--blue:light-dark(#1c3fa6,#7f9cff);--deep:#132c78;--wood:light-dark(#e9c79a,#6b4a28);--woodl:light-dark(#f7ecdc,#241c14);--red:#e2231a;--line:light-dark(#e2e4ea,#2a3040);--card:light-dark(#fff,#161b29)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}main{flex:1 0 auto}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.2vw,36px);font-weight:800}h3{font-size:19px;font-weight:700}
+a{color:var(--blue)}img{max-width:100%;display:block}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;font:600 16px/1 "Source Sans 3",sans-serif;text-decoration:none;border:2px solid var(--blue);background:var(--blue);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.mut{color:var(--mut)}.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+.view{display:none}.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:var(--deep);color:#fff}
+.hd{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font:italic 800 26px/1 Archivo,sans-serif}
+.logo .mono{background:#fff;border-radius:8px;padding:6px 8px;display:flex}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:600;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:rgba(255,255,255,.14)}nav a.cur{box-shadow:inset 0 -3px 0 var(--red);border-radius:0}
+.nav-cta{background:#fff!important;color:var(--deep)!important;margin-left:6px}
+.cartlink b{background:var(--red);border-radius:10px;padding:0 7px;margin-left:6px;font-size:13px}
+@media(max-width:700px){nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}nav a{flex:none;padding:8px 10px}}
+</style>
+<header><div class="hd">
+  <a class="logo" href="#accueil" aria-label="ETAfix, accueil"><span class="mono"><svg viewBox="150 0 390 310" width="40" height="32" aria-hidden="true"><g fill="#1f66c1"><path d="M330 10H376L206 255H160Z"/><path d="M340 10H386L486 214H442Z"/><path d="M252 158H412L420 176H240Z"/></g><g fill="#d71e28"><path d="M396 40H444L276 306H228Z"/><path d="M396 40H530L518 64H381Z"/><path d="M333 140H462L450 164H318Z"/></g></svg></span>ETAfix</a>
+  <nav id="nav" aria-label="Menu principal">
+    <a href="#gamme-rabot-kid">Rabot Kid</a><a href="#gamme-precicoop">Precicoop</a><a href="#gamme-tracage">Traçage</a><a href="#gamme-etabli">Établi</a><a href="#histoire">L'entreprise</a><a href="#contact">Contact</a><a href="#commander" class="cartlink nav-cta">Commander<b id="cc" hidden>0</b></a>
+  </nav>
+</div></header>
+
+<main>
+<!-- ============ ACCUEIL ============ -->
+<section class="view" id="v-accueil">
+<style>
+.hero{background:var(--deep);background:#132c78;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero-txt{display:flex;flex-direction:column;gap:20px}.hero h1{font-size:clamp(28px,3.2vw,36px);font-weight:700;margin:0}.hero p{font-size:18px;max-width:33em;color:#dfe5f7;margin:0}
+.rk{display:flex;flex-direction:column;gap:6px}.rk-mark{display:flex;align-items:center;gap:12px;font:italic 400 clamp(44px,6vw,76px)/.95 "Russo One",Archivo,sans-serif}.rk-mark svg{width:1em;height:1em;color:#e9c79a;flex:none}
+.rk-sub{color:#c9d3f3;padding-left:calc(clamp(44px,6vw,76px) + 12px);font-size:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}.btn.red{background:var(--red);border-color:var(--red)}.hero .btn.ghost{background:transparent;color:#fff;border-color:#fff}
+.hero-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.hc{background:#fff;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#141821;font-weight:600;transition:transform .2s}.hc:hover{transform:translateY(-3px)}
+.hc img{width:100%;height:110px;object-fit:contain}.hc.big{grid-column:span 2;padding:20px}.hc.big img{height:clamp(160px,20vw,240px)}.hc i{font-style:normal;font-weight:400;color:#5a6070}
+.tri{display:flex;height:6px}.tri i{flex:1}.tri i:nth-child(1){background:#1f66c1}.tri i:nth-child(2){background:#fff}.tri i:nth-child(3){background:#d71e28}
+@media(max-width:600px){.rk-sub{padding-left:0}}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-bottom:1px solid var(--line)}
+.facts div{background:var(--bg);padding:22px max(2vw,14px)}.facts b{display:block;font:800 30px/1 Archivo,sans-serif;color:var(--blue)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="hero band"><div class="wrap">
+  <div class="hero-txt">
+    <div class="rk"><span class="rk-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 20c7 1 15-3 16-10 .5-4-3-6-6-4.5S10 11 13 12c2 .5 3.5-1 3-3"/></svg>Rabot Kid</span><span class="rk-sub">une gamme ETAfix, fabriquée en France</span></div>
+    <h1>Raboter, décaper, rainurer avec de simples lames de cutter</h1>
+    <p>Des rabots brevetés depuis 1983, qui acceptent les lames standard du commerce. Elles se changent en quelques secondes, sans outil.</p>
+    <p class="cta"><a class="btn red" href="#gamme-rabot-kid">Voir les rabots</a><a class="btn ghost" href="#lames">Lames de rechange</a></p>
+  </div>
+  <div class="hero-cards">
+    <a class="hc big" href="#kid-24"><img src="images/kid24bossetiquette_1_712x600.jpg" alt="Rabot Kid 24 Boss"><span>Kid 24 Boss <i>· 40&nbsp;€</i></span></a>
+    <a class="hc" href="#kid-4"><img src="images/img_7_802x593.jpg" alt="Mini rabot Kid 4"><span>Mini Kid 4 <i>· 20&nbsp;€</i></span></a>
+    <a class="hc" href="#bouvets"><img src="images/bouvet_de_10mm72_802x472.jpg" alt="Bouvet 10 mm"><span>Bouvets 5/10 mm <i>· 35&nbsp;€</i></span></a>
+  </div>
+</div></div>
+<div class="tri" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="facts"><div><b>1962</b>création de l'entreprise familiale</div><div><b>5</b>brevets déposés depuis 1983</div><div><b>65 mm</b>de largeur de coupe sur le Kid 24</div><div><b>100 %</b>de fabrication française</div></div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s}
+.card:hover{transform:translateY(-3px)}
+.ph{aspect-ratio:4/3;background:var(--woodl);display:grid;place-items:center;overflow:hidden;position:relative}
+.ph img{width:100%;height:100%;object-fit:contain;padding:10px}
+.ph .alt{font:800 22px/1.1 Archivo,sans-serif;color:var(--blue);text-align:center;padding:20px;opacity:.8}
+.card .bd{padding:16px 18px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .cat{font-size:14px;color:var(--mut)}.price{font:700 20px/1 Archivo,sans-serif;white-space:nowrap;margin-top:auto;padding-top:8px}
+.tag{position:absolute;top:10px;left:10px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 8px;border-radius:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 22px}
+.filters button{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<div class="band"><div class="wrap">
+  <h2>Tous nos outils</h2>
+  <p class="mut" style="max-width:40em">Chaque outil est livré en coffret avec sa notice. Les lames de remplacement sont des lames standard du commerce, également disponibles chez nous.</p>
+  <div class="grid" id="homeGrid"></div>
+</div></div>
+
+<style>.story{background:var(--woodl)}.story .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}@media(max-width:820px){.story .wrap{grid-template-columns:1fr}}</style>
+<div class="band story"><div class="wrap">
+  <div><h2>Soixante ans d'inventions pour l'atelier</h2><p>Du rabot Kid 12 breveté en 1983 au Kid 24 sorti en 2003, chaque génération a été pensée pour répondre aux demandes de nos clients : changer de lame sans outil, transformer un rabot en varlope ou en grattoir, creuser une rainure sans machine.</p><a class="btn ghost" href="#histoire">Notre histoire</a></div>
+  <ol class="tl" id="tlMini"></ol>
+</div></div>
+</section>
+
+<!-- ============ PRODUITS ============ -->
+<section class="view" id="v-produits"><div class="band"><div class="wrap">
+  <h1>Nos gammes</h1>
+  <div class="filters" id="filters" role="group" aria-label="Filtrer par rayon"></div>
+  <div class="grid" id="allGrid"></div>
+</div></div></section>
+
+<!-- ============ FICHE PRODUIT ============ -->
+<section class="view" id="v-fiche">
+<style>
+.crumb{font-size:15px;margin-bottom:18px}.fiche{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.fiche .ph{aspect-ratio:1;border-radius:12px}
+.thumbs{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.thumbs button{flex:none;width:72px;height:72px;border:2px solid var(--line);border-radius:8px;background:var(--woodl);padding:2px;cursor:pointer}
+.thumbs button[aria-current=true]{border-color:var(--blue)}.thumbs img{width:100%;height:100%;object-fit:contain}
+.feat{list-style:none;padding:0;margin:20px 0}.feat li{padding:10px 0 10px 30px;border-top:1px solid var(--line);position:relative}
+.feat li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:2px;background:var(--wood);transform:rotate(45deg)}
+.buy{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px;border-radius:10px;background:var(--woodl);margin:20px 0}
+.buy .price{padding:0;font-size:28px}.ref{font-size:14px;color:var(--mut)}
+.note{border-left:4px solid var(--red);padding:10px 14px;background:light-dark(#fff3f2,#2a1716);border-radius:0 6px 6px 0;margin:16px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}td.n,th.n{text-align:right;white-space:nowrap}
+.vids{display:grid;gap:18px}.vid{margin:0}.frame{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000}.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.vid figcaption{font-weight:600;margin-top:6px}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.doc{display:flex;flex-direction:column;gap:8px;padding:8px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:600 15px "Source Sans 3",sans-serif;text-align:left;cursor:zoom-in}.doc:hover{border-color:var(--blue)}.dimg{aspect-ratio:4/3;background:#fff;border-radius:6px;overflow:hidden}.dimg img{width:100%;height:100%;object-fit:cover;object-position:top}
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,14,25,.92);display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px}.lb[hidden]{display:none}.lb .sc{flex:1;overflow:auto;width:100%;display:flex;justify-content:center}.lb img{max-width:min(1200px,100%);height:auto;align-self:flex-start;background:#fff}.lb button{align-self:flex-end}
+.onum{margin:0 0 12px;font-size:16px}.onum b{font-family:ui-monospace,Menlo,monospace;letter-spacing:.03em}
+.add{min-height:36px;padding:0 12px;font-size:14px}
+@media(max-width:820px){.fiche{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:14px}}
+</style>
+<div class="band"><div class="wrap" id="fiche"></div></div>
+</section>
+
+<!-- ============ HISTOIRE ============ -->
+<section class="view" id="v-histoire">
+<style>
+.tl{list-style:none;padding:0;margin:0;position:relative}.tl::before{content:"";position:absolute;left:68px;top:6px;bottom:6px;width:2px;background:var(--wood)}
+.tl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:28px;padding:0 0 22px;position:relative}
+.tl li::after{content:"";position:absolute;left:63px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.tl b{font:800 20px/1.2 Archivo,sans-serif;color:var(--blue);text-align:right}
+.tl p{margin:0}.tl h3{margin:0 0 4px}
+.medals{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.medals li{border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:15px}
+</style>
+<div class="band"><div class="wrap" style="max-width:860px">
+  <h1>Une entreprise familiale depuis 1962</h1>
+  <p style="font-size:19px">Les établissements Chouzy, dont l'enseigne commerciale est Rabot Kid et, depuis 2017, ETAfix, proposent une gamme complète d'outils pour le travail du bois, à destination du bricoleur occasionnel comme du professionnel. Tous nos produits sont de fabrication française.</p>
+  <h2 style="margin-top:40px">Nos inventions</h2>
+  <ol class="tl" id="tlFull"></ol>
+  <h2 style="margin-top:32px">Diplômes et médailles</h2>
+  <p>Plusieurs de nos créations ont été récompensées en concours d'inventeurs, parmi lesquelles :</p>
+  <ul class="medals"><li>Rehausseur d'établi</li><li>Coupe-cors</li><li>Rabot bi-matière</li><li>Cendrier de poche</li><li>Guide équerre</li><li>Cutter à roulette</li><li>Rabot multifonctions</li><li>Rabot Kid 12 varlope</li><li>Rabot varlope</li></ul>
+</div></div>
+</section>
+
+<!-- ============ COMMANDER ============ -->
+<section class="view" id="v-commander">
+<style>
+.cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.steps{counter-reset:s;list-style:none;padding:0}.steps li{counter-increment:s;padding:0 0 18px 52px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;font:800 17px/36px Archivo,sans-serif;text-align:center}
+.box{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--card)}
+.qty{display:inline-flex;align-items:center;gap:6px}.qty button{width:32px;height:32px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:18px}
+.iban{font:600 15px/1.5 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;background:var(--woodl);padding:12px;border-radius:8px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap">
+  <h1>Commander</h1>
+  <div class="cols">
+    <div>
+      <div class="box" id="cart"></div>
+      <h2 style="margin-top:36px">Comment ça marche</h2>
+      <ol class="steps">
+        <li><h3>Composez votre commande</h3>Ajoutez les outils et les lames depuis les fiches produits, puis copiez le récapitulatif ci-dessus.</li>
+        <li><h3>Envoyez-la par e-mail</h3>Écrivez à <a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a> (rabotkid@gmail.com) avec votre nom, votre adresse de livraison et votre téléphone. La commande reste indicative tant que le règlement n'est pas reçu.</li>
+        <li><h3>Réglez par virement</h3>Les règlements se font uniquement par virement bancaire. Indiquez en référence le numéro de commande affiché dans votre récapitulatif (par exemple ETA-261206-K7QM).</li>
+        <li><h3>Nous expédions</h3>Dès réception du virement sur notre compte, votre colis part.</li>
+      </ol>
+    </div>
+    <div class="box">
+      <h3>Coordonnées bancaires</h3>
+      <div class="iban">IBAN : FRXX XXXX XXXX XXXX XXXX XXXX XXX<br>BIC : XXXXXXXX</div>
+      <p class="mut" style="font-size:15px">Titulaire : ETAfix, 5 rue Jean Jaurès, 94460 Valenton</p>
+      <button class="btn ghost" id="copyIban" style="margin-bottom:20px">Copier l'IBAN</button>
+      <h3>Livraison</h3>
+      <p>Les frais d'expédition sont établis pour la France et la Belgique. Pour les autres pays, ils dépendent de la destination : contactez-nous pour un devis.</p>
+    </div>
+  </div>
+</div></div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="view" id="v-contact">
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.ct aside{display:flex;flex-direction:column;gap:16px}
+.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cf .full{grid-column:1/-1}
+.cf label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.cf input,.cf select,.cf textarea{font:16px "Source Sans 3",sans-serif;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:44px}
+.cf textarea{min-height:150px;resize:vertical}.cf input:focus,.cf select:focus,.cf textarea:focus{outline:3px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.cf .opt{font-weight:400;color:var(--mut)}.cf .err{color:var(--red);font-size:14px;font-weight:600;margin:0}.cf .err:empty{display:none}
+.cf .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.sent{border-left:4px solid var(--blue);background:var(--woodl);padding:14px 16px;border-radius:0 8px 8px 0}
+@media(max-width:760px){.ct,.cf{grid-template-columns:1fr}}
+</style>
+<div class="band"><div class="wrap">
+  <h1>Nous contacter</h1>
+  <div class="ct">
+    <form class="cf box" id="cform" novalidate>
+      <h2 class="full" style="font-size:22px;margin:0">Écrivez-nous</h2>
+      <label>Nom<input id="cf-nom" name="nom" autocomplete="name" required></label>
+      <label>E-mail<input id="cf-mail" name="email" type="email" autocomplete="email" required></label>
+      <label><span>Téléphone <span class="opt">(facultatif)</span></span><input id="cf-tel" name="tel" type="tel" autocomplete="tel"></label>
+      <label>Sujet<select id="cf-sujet" name="sujet">
+        <option>Question sur un produit</option><option>Lames compatibles avec mon rabot</option><option>Suivi d'une commande</option><option>Devis d'expédition hors de France</option><option>Revendeurs et professionnels</option><option>Autre</option>
+      </select></label>
+      <label class="full">Message<textarea id="cf-msg" name="message" required placeholder="Pour une question sur des lames, précisez le modèle de votre rabot (Kid 4, Kid 20, Kid 24…)."></textarea></label>
+      <p class="err full" id="cf-err" role="alert"></p>
+      <div class="acts full"><button class="btn" type="submit">Envoyer le message</button><span class="mut" style="font-size:14px">Votre messagerie s'ouvre avec le message prêt à partir.</span></div>
+      <div class="sent full" id="cf-ok" hidden>
+        <p style="margin:0 0 8px"><b>Votre message est prêt.</b> Si votre messagerie ne s'est pas ouverte, copiez-le et envoyez-le à rabotkid@gmail.com.</p>
+        <button class="btn ghost" type="button" id="cf-copy">Copier le message</button>
+      </div>
+    </form>
+    <aside>
+      <div class="box"><h3>Par e-mail</h3><p style="margin:0"><a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a></p></div>
+      <div class="box"><h3>Siège social</h3><p style="margin:0">SAS ETAfix<br>5 rue Jean Jaurès<br>94460 Valenton</p></div>
+      <div class="box"><h3>Informations légales</h3><p style="font-size:15px;margin:0">R.C.S. Créteil 817 520 109<br>TVA intracommunautaire FR 20 817 520 109</p></div>
+    </aside>
+  </div>
+</div></div>
+</section>
+</main>
+
+<style>footer{background:var(--deep);color:#dfe5f7;font-size:15px}footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}footer a{color:#fff}</style>
+<footer class="band"><div class="wrap">
+  <div><b style="font-family:Archivo;font-size:18px;color:#fff;font-style:italic">ETAfix</b><br>Rabot Kid, Precicoop, outils de traçage et établi : fabriqués en France.</div>
+  <div>SAS ETAfix, 5 rue Jean Jaurès, 94460 Valenton<br><a href="mailto:rabotkid@gmail.com">rabotkid@gmail.com</a></div>
+  <div>© Établissements Chouzy 2024</div>
+</div></footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Mode d'emploi"><button class="btn" id="lbx">Fermer</button><div class="sc" id="lbi"></div></div>
+<script>
+{
+const IMG='images/';
+const P=[
+{id:'kid-24',name:'Rabot Kid 24 Boss',cat:'Rabot Kid',price:40,ref:'KID 24',img:['kid24bossetiquette_1_712x600.jpg','coffret_kid24.jpg','etiquettekidboss2022fevrier.jpg','montagekid_1_802x560.jpg'],
+ short:"Rabot monobloc de 65 mm à lames de cutter, livré en coffret avec son entretoise de décapage.",
+ feats:["Système de coupe en position centrale pour le rabotage","Lame montée sur le bord droit ou gauche, avec le guide, pour créer une feuillure","Système de coupe à l'avant pour le décapage, avec des lames 3 trous ou 5 trous","Profondeur de coupe réglée par la molette papillon","Guide réglable à 30°, 45°, 60° et 90°, monté dans la crémaillère de la semelle","Position racloir, avec contre-plaque pour décaper les endroits difficiles","Reçoit les lames trapèze, les plus larges du commerce, ainsi que les lames du Kid 20"],
+ vids:[["Montage du Kid 24","rQHc3qazMpo"],["Rabattre le morfil de la lame","_9IbjCJ56Yg"],["Montage du guide","RJw0upO6MG4"]],docs:[["Mode d'emploi du rabot Kid 24 Boss","documentationkid24t2022a4-1.jpg"]]},
+{id:'bouvets',name:'Bouvets 5 mm et 10 mm',cat:'Rabot Kid',price:35,ref:'BOUVETS 5/10 mm',img:['bouvet_de_10mm72_802x472.jpg','bouvet_de_5mm72_802x462.jpg','coffret_bouvet_1155x250.jpg','bouvetmultirainure_721x600.jpg'],
+ short:"Coffret de deux bouvets à lames interchangeables, avec guides, pour creuser des rainures jusqu'à 20 mm.",
+ feats:["Lame sécable : un élément pour le bouvet de 5 mm, deux éléments pour celui de 10 mm","Profondeur de coupe réglée par la molette","Guide d'appui intérieur : il prend appui dans une première rainure pour l'élargir","Guide d'appui extérieur : appui sur le guide d'un côté et sur la planche de l'autre","Une règle sert d'appui pour obtenir des rainures parallèles","Conseil : passez de la paraffine ou de la cire sur le bouvet"],
+ vids:[["Montage des bouvets","exmgUsLVbPM"]],docs:[["Mode d'emploi des bouvets","documentationbouvet2022fevrier_700x588.jpg"]]},
+{id:'kid-4',name:'Mini rabot Kid 4',cat:'Rabot Kid',price:20,ref:'KID 4',img:['img_7_802x593.jpg','coffretkid4_200x423.jpg','kid4entretoise1_507x600.jpg','etiquettekid4courbjuin_2_564x600.jpg'],
+ short:"Petit rabot à lame 3 trous ou à fente, avec entretoise de réglage pour une coupe très précise.",
+ feats:["Réglage par entretoise : en la déplaçant de droite à gauche, on fait avancer ou reculer la plaque qui porte la lame","Un réglage 20 fois plus précis","Vérifiez que la plaque et la lame sont bien rentrées dans leur logement","Pour comprendre le réglage, faites un essai au maximum à gauche puis au maximum à droite","Position racloir : lame et plaque montées à l'avant, on tire le rabot vers soi, morfil rabattu","Rabot de courbes : mettre peu de réglage"],
+ vids:[["Montage du rabot Kid 4","jSAiK24KHI8"]],docs:[]},
+{id:'precicoop',name:'Cutter Precicoop',cat:'Precicoop',price:10,ref:'PRECICOOP',img:['precicoop-lametrapeze_802x287.jpg','precicoop-securite_802x426.jpg','precicoop-denudegainerg2_802x526.jpg','precicoop-bande_de_champ_292x600.jpg'],
+ short:"Cutter multi-lames avec curseur, guide de profondeur et rollers.",
+ feats:["Serrage rapide des lames par le capot de blocage","Le curseur recouvre la partie tranchante pour la sécurité","Accepte tout type de lame : trapèze, scie à métaux, scie sabre","Ouvrir ou dénuder un fil, dénuder un brin électrique grâce au guide d'appui","Couper une gaine électrique ou un tuyau d'arrosage à 90°","Araser les bandes de chant avec le roller et une lame de cutter inversée"],
+ vids:[["Montage du Precicoop","qkfn9ldWucA"]],docs:[["Mode d'emploi du cutter Precicoop","docprecicoopjuinrecto72dpi_802x575.jpg"]]},
+{id:'precicoop-x2',name:'Pack de 2 cutters Precicoop',cat:'Precicoop',price:16,ref:'PRECICOOP X2',img:['pecicoop-pardeux_802x551.jpg','etiquetteprecicooppardeuxdpi72.jpg'],
+ short:"Deux cutters Precicoop, livrés avec le guide araseur à moquette.",
+ feats:["Toutes les fonctions du cutter Precicoop, en double","Guide araseur à moquette fourni : il se monte devant le cutter","S'utilise avec une lame crochet, en tirant vers soi"],
+ vids:[["Montage du Precicoop","qkfn9ldWucA"]],docs:[["Mode d'emploi du cutter Precicoop","docprecicoopjuinrecto72dpi_802x575.jpg"]]},
+{id:'precicoop-regle',name:'Precicoop + règle aluminium 60 mm',cat:'Precicoop',price:18,ref:'PRECICOOP + REGLE',img:['precicoop-regle_802x539.jpg','precicoopavregle2024_dpi72.jpg','reglecompaspci72.jpg','profileniveau_72.jpg'],
+ short:"Le cutter Precicoop accompagné d'une règle en aluminium profilé de 60 mm, avec curseurs et niveau.",
+ feats:["Règle en aluminium de 60 mm profilée pour recevoir des curseurs","Deux curseurs pour reporter des mesures","Position compas : deux pointes à tracer ou deux crayons pour tracer un cercle","Niveau intégré pour des tracés précis : pose de tableaux ou d'éléments de placard","Toutes les fonctions du cutter Precicoop"],
+ vids:[["Le Precicoop et sa règle","vi9-v9Qiadc"]],docs:[["Mode d'emploi du cutter Precicoop","docprecicoopjuinrecto72dpi_802x575.jpg"],["Mode d'emploi de la règle","docregleprecicoopdpi72.jpg"]]},
+{id:'regle-tapisser',name:'Règle à tapisser',cat:'Traçage',price:20,ref:'REGLE A TAPISSER',img:['regle_a_tapisser_papierpeint_786x600.jpg','cutter_lame_mince72.jpg','rtarriere_395x600.jpg','3_rainure3_cutters72.jpg'],
+ short:"Règle en polycarbonate transparent, légère et solide, livrée avec un cutter à lame ultra-fine de 0,25 mm.",
+ feats:["Transparente, la règle est presque invisible : on la positionne parfaitement","Ses appuis lui permettent de se déformer légèrement pour épouser le mur","La coupe se fait dans les rainures de la règle, pour plus de précision","Rainure 0 : coupe dans l'angle plafond-mur, au ras de la plinthe ou de la baguette de porte","Rainures +5 mm et +10 mm : coupe plus longue que l'angle pour un recouvrement de 5 ou 10 mm","Entretien : nettoyer à l'eau pendant et après le travail, passer le cutter à vide dans les rainures avant la coupe"],
+ vids:[["La règle à tapisser","jtTnJIwavrs"]],docs:[]},
+{id:'guide-equerre',name:'Guide équerre',cat:'Traçage',price:22,ref:'GUIDE EQUERRE',img:['guide_equerre_total.jpg','guideequerre_2.jpg','plguide_90_800x680.jpg','pefausseequerre45_800x1417.jpg'],
+ short:"Une équerre, un tablier d'appui et une règle en aluminium de 60 mm, à assembler ou à utiliser séparément.",
+ feats:["Équerre à 90°, seule ou avec la règle, pour tracer ou couper des panneaux","Fausse équerre droite ou gauche à 45° et -45°, avec ou sans règle","Trusquin pour pointer les perçages ou pour tracer","Trusquin avec règle : pointer des trous à égale distance du centre, poser des poignées de tiroir","Fausse équerre tout angle : relever un angle pour le reproduire","Règle inversée pour une hauteur de guidage supérieure","Équerre de 24 mm pour tracer planches, chevrons, pannes, parquets, baguettes","Accessoires rangés dans le kit"],
+ vids:[],docs:[]},
+{id:'lames',name:'Lames et quincaillerie',cat:'Rabot Kid',price:9,from:true,ref:'',img:['quintra53l30.jpg','lames_trapeze_x30.jpg','lames_5_trous_x_15.jpg','pack_lames_pommeau.jpg'],
+ short:"Lames de rabotage et de décapage pour équiper nos outils, vendues par paquets.",feats:[],vids:[],docs:[]},
+{id:'etafix',name:'ETAfix, établi modulaire',cat:'Établi',price:null,off:true,ref:'',img:['packagingetafix_3_621x600.jpg','etafixpanodroit_1701x450.jpg','phase_7_rehausseur500.jpg','phase_8_empillage_3500.jpg'],
+ short:"Établi modulaire et rehausseur d'établi. Fabrication actuellement interrompue.",
+ feats:["Serrage de planche courte ou de planche longue","Serrage de tubes","Serrage de planche verticale, pour tenir un panneau droit lors de la découpe","Quatre plots, debout ou à plat","Rehausseur d'établi","Plusieurs ETAfix assemblés, par trois debout ou à plat"],vids:[["ETAfix en vidéo","G-62uwFL6GE"]],docs:[["Notice ETAfix","notice_etafix72.jpg"]]}
+];
+const L=[
+['Rabotage','30 lames trapèze 53 mm (6 paquets de 5)','L-TRAPEZE 53 mm',15],
+['Rabotage','30 lames trapèze 50 mm, spécial Kid 20 (6 paquets de 5)','L-LAMES TRAPEZE 50 mm',15],
+['Rabotage','30 lames 3 trous 40 mm (6 paquets de 5)','L-3 TROUS',15],
+['Décapage','15 lames 5 trous 65 mm, spécial Kid 24 (3 paquets de 5)','L-5 TROUS',12],
+['Bouvets','15 lames sécables segment 5 mm (3 paquets de 5)','L-SECABLE D5',12],
+['Anciens modèles','30 lames à fente pour Kid 4, Kid 8, Kid 12 et Kid 20 (6 paquets de 5)','L-fente',15],
+['Pack','Pack Kid 24 : 15 lames trapèze 53 mm, 10 lames 5 trous et 1 pommeau','PACK LAMES 24',16],
+['Divers','Coupe-verre à molette carbure','COUPE VERRE',9]];
+const T=[['1962','Création de l\'entreprise','Les établissements Chouzy commencent à fabriquer des outils pour le travail du bois.'],
+['1983','Rabot Kid 12','Brevet n° 82 02739. Lames montées par le dessous, petite vis de réglage : le premier rabot de la gamme pouvant devenir varlope.'],
+['1993','Rabot Kid 20 multifonctions','Brevet n° 93 12630. Une nouvelle génération à lames de cutter maintenues par aimant, qui séduit aussi les professionnels. Tête interchangeable : guillaume de 125 mm, rabot de 10 mm pour bas de porte, varlope de 250 mm ou grattoir.'],
+['1997','Porte-lame multifonctions','Brevet n° 97 02615. On le retrouve aujourd\'hui, simplifié, sous le nom de Boss Cutter.'],
+['2001','Bouvet monobloc','Brevet n° 01 11296. De petits guillaumes à lames interchangeables pour faire des rainures facilement, mis au point à la demande de nos clients.'],
+['2003','Rabot Kid 24','65 mm de large, monobloc, poignée composite ergonomique, guide 30° à 90° et poignée varlope multifonction : varlope, grattoir ou ponceuse.'],
+['2017','ETAfix','L\'entreprise adopte l\'enseigne ETAfix.']];
+
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eur=n=>n.toFixed(2).replace('.',',')+' €';
+const pic=(f,alt)=>`<img src="${IMG+esc(f)}" alt="${esc(alt)}" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'alt',textContent:this.alt}))">`;
+const card=p=>`<a class="card" href="#${p.id}"><div class="ph">${pic(p.img[0],p.name)}${p.off?'<span class="tag">Indisponible</span>':''}</div><div class="bd"><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3><span class="mut" style="font-size:15px">${esc(p.short)}</span><span class="price">${p.price==null?'—':(p.from?'à partir de ':'')+eur(p.price)}</span></div></a>`;
+$('#homeGrid').innerHTML=P.map(card).join('');
+const tl=a=>a.map(t=>`<li><b>${t[0]}</b><div><h3>${esc(t[1])}</h3><p>${esc(t[2])}</p></div></li>`).join('');
+$('#tlFull').innerHTML=tl(T);$('#tlMini').innerHTML=T.filter((t,i)=>[1,2,5].includes(i)).map(t=>`<li><b>${t[0]}</b><div><h3>${esc(t[1])}</h3></div></li>`).join('');
+$('#tlMini').classList.add('tl');
+let flt='Tous';const cats=['Tous',...new Set(P.map(p=>p.cat))];
+const drawAll=()=>{$('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===flt}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$('#allGrid').innerHTML=P.filter(p=>flt==='Tous'||p.cat===flt).map(card).join('')};
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.c;drawAll()}});drawAll();
+
+/* commande */
+let cart={},num='';try{cart=JSON.parse(localStorage.getItem('rk-cart')||'{}');num=localStorage.getItem('rk-num')||''}catch(e){}
+const newNum=()=>{const d=new Date(),p=n=>String(n).padStart(2,'0'),A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';const r=new Uint32Array(4);crypto.getRandomValues(r);r.forEach(x=>s+=A[x%A.length]);return 'ETA-'+String(d.getFullYear()).slice(2)+p(d.getMonth()+1)+p(d.getDate())+'-'+s};
+const items=()=>[...P.filter(p=>p.price!=null&&!p.from).map(p=>({k:p.id,n:p.name,r:p.ref,u:p.price})),...L.map(l=>({k:l[2],n:l[1],r:l[2],u:l[3]}))];
+const save=()=>{const any=Object.keys(cart).length;if(any&&!num)num=newNum();if(!any)num='';try{localStorage.setItem('rk-cart',JSON.stringify(cart));localStorage.setItem('rk-num',num)}catch(e){}const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cc').hidden=!n;$('#cc').textContent=n};
+const add=k=>{cart[k]=(cart[k]||0)+1;save();drawCart();const b=document.querySelector(`[data-add="${CSS.escape(k)}"]`);if(b){b.textContent='Ajouté ✓';setTimeout(()=>b.textContent='Ajouter à ma commande',1400)}};
+const drawCart=()=>{const it=items().filter(i=>cart[i.k]);const tot=it.reduce((a,i)=>a+i.u*cart[i.k],0);
+ $('#cart').innerHTML=it.length?`<h3>Ma commande</h3><p class="onum">N° de commande : <b>${esc(num)}</b><span class="mut"> · à rappeler dans votre virement</span></p><div class="scroll"><table><thead><tr><th>Article</th><th class="n">Qté</th><th class="n">Total TTC</th></tr></thead><tbody>${it.map(i=>`<tr><td>${esc(i.n)}<br><span class="ref">Réf. ${esc(i.r)}</span></td><td class="n"><span class="qty"><button data-q="${esc(i.k)}" data-d="-1" aria-label="Retirer un">−</button>${cart[i.k]}<button data-q="${esc(i.k)}" data-d="1" aria-label="Ajouter un">+</button></span></td><td class="n">${eur(i.u*cart[i.k])}</td></tr>`).join('')}</tbody><tfoot><tr><th colspan="2">Total articles (hors frais d'expédition)</th><th class="n">${eur(tot)}</th></tr></tfoot></table></div><p style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 0"><button class="btn" id="copyCart">Copier le récapitulatif</button><button class="btn ghost" id="clearCart">Vider</button></p>`
+ :`<h3>Ma commande</h3><p class="mut">Votre commande est vide. Ajoutez des articles depuis les <a href="#produits">fiches produits</a>.</p>`};
+document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a)add(a.dataset.add);
+ const q=e.target.closest('[data-q]');if(q){const k=q.dataset.q;cart[k]=(cart[k]||0)+ +q.dataset.d;if(cart[k]<=0)delete cart[k];save();drawCart()}
+ if(e.target.id==='clearCart'){cart={};save();drawCart()}
+ if(e.target.id==='copyCart'){const it=items().filter(i=>cart[i.k]);const txt='Commande ETAfix n° '+num+'\n\n'+it.map(i=>`${cart[i.k]} x ${i.n} (réf. ${i.r}) : ${eur(i.u*cart[i.k])}`).join('\n')+`\nTotal articles : ${eur(it.reduce((a,i)=>a+i.u*cart[i.k],0))}\n\nNom :\nAdresse de livraison :\nTéléphone :\n\nRéférence à indiquer sur le virement : ${num}`;
+  navigator.clipboard.writeText(txt).then(()=>e.target.textContent='Copié ✓',()=>e.target.textContent='Copie impossible')}
+ if(e.target.id==='copyIban'){navigator.clipboard.writeText('FRXX XXXX XXXX XXXX XXXX XXXX XXX').then(()=>e.target.textContent='IBAN copié ✓',()=>{})}
+ const dc=e.target.closest('[data-doc]');if(dc){$('#lbi').innerHTML=pic(dc.dataset.doc,'Mode d\'emploi');$('#lb').hidden=false;$('#lbx').focus()}
+ if(e.target.id==='lbx'||e.target.id==='lb'){$('#lb').hidden=true}
+ const t=e.target.closest('[data-img]');if(t){$('#main-ph').innerHTML=pic(t.dataset.img,'');document.querySelectorAll('.thumbs button').forEach(b=>b.setAttribute('aria-current',b===t))}});
+
+/* fiche */
+const fiche=p=>{const buy=p.off?`<div class="note"><b>Actuellement indisponible.</b> La fabrication est interrompue pour le moment.</div>`:p.from?'':`<div class="buy"><span class="price">${eur(p.price)}<span class="ref" style="display:block;font:400 14px 'Source Sans 3';margin-top:4px">TTC · ${eur(p.price/1.2)} HT</span></span><button class="btn" data-add="${esc(p.id)}">Ajouter à ma commande</button><span class="ref">Réf. ${esc(p.ref)}</span></div>`;
+ const lames=p.id==='lames'?`<div class="scroll"><table><thead><tr><th>Usage</th><th>Article</th><th class="n">Prix TTC</th><th></th></tr></thead><tbody>${L.map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(l[1])}<br><span class="ref">Réf. ${esc(l[2])}</span></td><td class="n">${eur(l[3])}</td><td class="n"><button class="btn ghost add" data-add="${esc(l[2])}">Ajouter</button></td></tr>`).join('')}</tbody></table></div>`:'';
+ return `<p class="crumb"><a href="#produits">Produits</a> › ${esc(p.cat)}</p><div class="fiche"><div><div class="ph" id="main-ph">${pic(p.img[0],p.name)}</div><div class="thumbs">${p.img.map((f,i)=>`<button data-img="${esc(f)}" aria-current="${i===0}" aria-label="Photo ${i+1}">${pic(f,'')}</button>`).join('')}</div></div>
+ <div><span class="cat mut">${esc(p.cat)}</span><h1>${esc(p.name)}</h1><p style="font-size:19px">${esc(p.short)}</p>${buy}${lames}${p.feats.length?`<h2 style="font-size:22px;margin-top:28px">${p.id==='etafix'?'Les différents montages':'Points forts et utilisation'}</h2><ul class="feat">${p.feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
+ ${p.vids.length?`<h2 style="font-size:22px;margin-top:28px">Vidéos</h2><div class="vids">${p.vids.map(v=>`<figure class="vid"><div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v[1])}" title="${esc(v[0])}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe></div><figcaption>${esc(v[0])}</figcaption></figure>`).join('')}</div>`:''}
+ ${p.docs.length?`<h2 style="font-size:22px;margin-top:28px">Modes d'emploi</h2><div class="docs">${p.docs.map(d=>`<button class="doc" data-doc="${esc(d[1])}"><span class="dimg">${pic(d[1],'')}</span><span>${esc(d[0])}</span></button>`).join('')}</div>`:''}</div></div>`};
+
+/* contact */
+let cfTxt='';
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
+ const nom=v('cf-nom'),mail=v('cf-mail'),msg=v('cf-msg');let err='';
+ if(!nom)err='Indiquez votre nom.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))err='Indiquez une adresse e-mail valide.';else if(msg.length<5)err='Écrivez votre message.';
+ $('#cf-err').textContent=err;if(err)return;
+ const sujet=v('cf-sujet');cfTxt=`${msg}\n\n—\n${nom}\n${mail}${v('cf-tel')?'\n'+v('cf-tel'):''}`;
+ $('#cf-ok').hidden=false;
+ location.href='mailto:rabotkid@gmail.com?subject='+encodeURIComponent('[Site] '+sujet)+'&body='+encodeURIComponent(cfTxt)});
+$('#cf-copy').addEventListener('click',e=>{navigator.clipboard.writeText(cfTxt).then(()=>e.target.textContent='Message copié ✓',()=>e.target.textContent='Copie impossible')});
+
+/* routage */
+const G={'gamme-rabot-kid':'Rabot Kid','gamme-precicoop':'Precicoop','gamme-tracage':'Traçage','gamme-etabli':'Établi'};
+const route=()=>{const h=location.hash.slice(1)||'accueil';const p=P.find(x=>x.id===h);if(G[h]){flt=G[h];drawAll()}const v=p?'fiche':G[h]?'produits':(['accueil','produits','histoire','commander','contact'].includes(h)?h:'accueil');
+ if(p)$('#fiche').innerHTML=fiche(p);if(v==='commander')drawCart();
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(p?'gamme-'+({'Rabot Kid':'rabot-kid','Precicoop':'precicoop','Traçage':'tracage','Établi':'etabli'})[p.cat]:G[h]?h:v)));
+ document.title=(p?p.name+' – ':G[h]?G[h]+' – ':'')+'ETAfix';scrollTo(0,0)};
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});addEventListener('hashchange',route);save();route();
+}
+</script>
+</body>
+</html>

@@ -320,7 +320,7 @@ $('#tlFull').innerHTML=tl(T);$('#tlMini').innerHTML=T.filter((t,i)=>[1,2,5].incl
 $('#tlMini').classList.add('tl');
 let flt='Tous';const cats=['Tous',...new Set(P.map(p=>p.cat))];
 const drawAll=()=>{$('#filters').innerHTML=cats.map(c=>`<button aria-pressed="${c===flt}" data-c="${esc(c)}">${esc(c)}</button>`).join('');$('#allGrid').innerHTML=P.filter(p=>flt==='Tous'||p.cat===flt).map(card).join('')};
-$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){flt=b.dataset.c;drawAll()}});drawAll();
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const c=b.dataset.c;location.hash=c==='Tous'?'produits':Object.keys(G).find(k=>G[k]===c)}});
 
 /* commande */
 let cart={},num='';try{cart=JSON.parse(localStorage.getItem('rk-cart')||'{}');num=localStorage.getItem('rk-num')||''}catch(e){}
@@ -358,11 +358,12 @@ $('#cform').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+i
 
 /* routage */
 const G={'gamme-rabot-kid':'Rabot Kid','gamme-precicoop':'Precicoop','gamme-tracage':'Traçage','gamme-etabli':'Établi'};
-const route=()=>{const h=location.hash.slice(1)||'accueil';const p=P.find(x=>x.id===h);if(G[h]){flt=G[h];drawAll()}const v=p?'fiche':G[h]?'produits':(['accueil','produits','histoire','commander','contact'].includes(h)?h:'accueil');
+let curV='';
+const route=()=>{const h=location.hash.slice(1)||'accueil';const p=P.find(x=>x.id===h);if(G[h]||h==='produits'){flt=G[h]||'Tous';drawAll()}const v=p?'fiche':G[h]?'produits':(['accueil','produits','histoire','commander','contact'].includes(h)?h:'accueil');
  if(p)$('#fiche').innerHTML=fiche(p);if(v==='commander')drawCart();
  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+(p?'gamme-'+({'Rabot Kid':'rabot-kid','Precicoop':'precicoop','Traçage':'tracage','Établi':'etabli'})[p.cat]:G[h]?h:v)));
- document.title=(p?p.name+' – ':G[h]?G[h]+' – ':'')+'ETAfix';scrollTo(0,0)};
+ document.title=(p?p.name+' – ':G[h]?G[h]+' – ':'')+'ETAfix';if(!(v==='produits'&&curV==='produits'))scrollTo(0,0);curV=v};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true});addEventListener('hashchange',route);save();route();
 }
 </script>
